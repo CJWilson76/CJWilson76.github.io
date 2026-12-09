@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { getPosts } from '../../lib/collections';
+import { longDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date, summary, tags, sources } = post.data;
+---
+
+<Base title={title} description={summary} ogType="article">
+  <article>
+    <header>
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>
+        {tags?.length ? <span> · {tags.join(' · ')}</span> : null}
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      sources?.length ? (
+        <section aria-labelledby="sources-heading" class="sources">
+          <h2 id="sources-heading" class="label">Sources</h2>
+          <ul>
+            {sources.map((s) => (
+              <li>
+                <a href={s.url}>{s.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
+  </article>
+  <a class="more" href={url('/writing/')}>← All writing</a>
+</Base>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  header .meta {
+    margin: 3.5rem 0 0;
+  }
+  header h1 {
+    margin-top: 0.25rem;
+  }
+  .sources ul {
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+  .sources li {
+    margin: 0.3rem 0;
+  }
+</style>

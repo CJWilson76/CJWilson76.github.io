@@ -1,0 +1,63 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib/url';
+
+const path = Astro.url.pathname;
+const sections = [
+  { href: url('/work/'), label: 'Work' },
+  { href: url('/writing/'), label: 'Writing' },
+];
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="home" href={url('/')}>{site.name}</a>
+    <ul>
+      {
+        sections.map((s) => (
+          <li>
+            <a href={s.href} aria-current={path.startsWith(s.href) ? 'page' : undefined}>
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={url('/cv.pdf')}>CV</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    max-width: var(--measure);
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+  }
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    color: var(--muted);
+  }
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  .home {
+    color: var(--fg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  a[aria-current='page'] {
+    color: var(--accent);
+  }
+</style>

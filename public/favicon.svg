@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #faf8f4; }
+    text { fill: #b5442a; }
+    @media (prefers-color-scheme: dark) { rect { fill: #151412; } text { fill: #e0775c; } }
+  </style>
+  <rect width="64" height="64" rx="12"/>
+  <text x="32" y="46" font-family="Georgia, serif" font-size="40" text-anchor="middle" font-style="italic">Y</text>
+</svg>

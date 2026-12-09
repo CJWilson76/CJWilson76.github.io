@@ -1,0 +1,25 @@
+---
+// Repo / live demo links for a project. Renders nothing when neither exists,
+// so there are never empty labels or dangling separators.
+interface Props {
+  repo?: string;
+  demo?: string;
+}
+const { repo, demo } = Astro.props;
+const links = [
+  repo && { href: repo, label: 'Source ↗' },
+  demo && { href: demo, label: 'Live demo ↗' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+
+{
+  links.length > 0 && (
+    <ul class="links">
+      {links.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}

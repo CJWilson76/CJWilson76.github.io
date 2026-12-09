@@ -1,0 +1,38 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  meta?: string;
+}
+const { href, title, meta } = Astro.props;
+---
+
+<li class="row">
+  <a href={href}>{title}</a>
+  {meta && <span class="meta">{meta}</span>}
+  <slot />
+</li>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  a {
+    text-decoration: none;
+  }
+  .meta {
+    white-space: nowrap;
+  }
+  .row > :global(.detail) {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

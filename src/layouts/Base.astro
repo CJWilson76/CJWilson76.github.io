@@ -1,0 +1,88 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import fontUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import fontItalicUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, ogType = 'website' } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const siteRoot = Astro.site ?? new URL(site.siteUrl);
+const canonical = new URL(Astro.url.pathname, siteRoot).href;
+const ogImage = new URL(url('/og-default.png'), siteRoot).href;
+
+// Latin subset only. `font-display: optional` means the font is used if it's
+// ready on first paint (it's preloaded, so it normally is) and never swaps in
+// later, so the layout never jumps.
+const latin =
+  'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const fontFaces = [
+  { style: 'normal', src: fontUrl },
+  { style: 'italic', src: fontItalicUrl },
+]
+  .map(
+    (f) =>
+      `@font-face{font-family:'Newsreader Variable';font-style:${f.style};font-weight:200 800;font-display:optional;src:url(${f.src}) format('woff2-variations');unicode-range:${latin};}`,
+  )
+  .join('');
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Writing`} href={url('/rss.xml')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: var(--bg);
+    padding: 0.5rem 0.75rem;
+    z-index: 10;
+  }
+</style>

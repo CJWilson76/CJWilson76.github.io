@@ -1,0 +1,41 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib/url';
+---
+
+<footer class="site-footer">
+  <ul>
+    <li><a href={site.github} rel="me">GitHub</a></li>
+    <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={url('/rss.xml')}>RSS</a></li>
+  </ul>
+  <p>© {new Date().getFullYear()} {site.name}</p>
+</footer>
+
+<style>
+  .site-footer {
+    max-width: var(--measure);
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--muted);
+  }
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,213 @@
+/* The Newsreader @font-face rules live in Base.astro (they need bundled font URLs). */
+
+:root {
+  --bg: #faf8f4;
+  --fg: #1c1b19;
+  --muted: #6b665c;
+  --rule: #e4dfd5;
+  --accent: #b5442a;
+  --code-bg: #f1ede5;
+
+  --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  --measure: 40rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151412;
+    --fg: #ece8df;
+    --muted: #a29c90;
+    --rule: #2e2b27;
+    --accent: #e0775c;
+    --code-bg: #1e1c19;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  /* Long URLs or unbroken words anywhere on the page wrap instead of
+     widening it on phones. */
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  margin: 3.5rem 0 1rem;
+}
+h1 em,
+.accent {
+  color: var(--accent);
+}
+
+/* Small uppercase sans labels, nav and metadata */
+.label,
+.meta,
+.site-nav,
+.site-footer {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.label {
+  color: var(--accent);
+  margin: 3rem 0 0.5rem;
+  font-weight: 600;
+}
+.meta {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.lede {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Inline link lists such as "GitHub · LinkedIn · CV" */
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+/* Long-form text: posts and project write-ups */
+.prose {
+  overflow-wrap: anywhere;
+}
+.prose h2 {
+  font-size: 1.4rem;
+  margin: 2.5rem 0 0.5rem;
+}
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+.prose blockquote p {
+  margin: 0.25rem 0;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Syntax highlighting: Shiki dual themes, switched by colour scheme */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Lists of Row components */
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}

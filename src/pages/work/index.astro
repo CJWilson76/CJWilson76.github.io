@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import { url } from '../../lib/url';
+import { getProjects } from '../../lib/collections';
+
+const projects = await getProjects();
+---
+
+<Base title="Work" description="Projects I've built, with write-ups on how and why.">
+  <h1>Work</h1>
+  <p class="lede">Things I've built. Each one has a write-up on the problem, the approach and what was hard.</p>
+
+  <ul class="rows">
+    {
+      projects.map((p) => (
+        <Row href={url(`/work/${p.id}/`)} title={p.data.title} meta={String(p.data.year)}>
+          <p class="detail">{p.data.summary}</p>
+          <p class="detail meta">{p.data.tech.join(' · ')}</p>
+          {(p.data.repo || p.data.demo) && (
+            <div class="detail">
+              <ProjectLinks repo={p.data.repo} demo={p.data.demo} />
+            </div>
+          )}
+        </Row>
+      ))
+    }
+  </ul>
+</Base>

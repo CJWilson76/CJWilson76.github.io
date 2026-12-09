@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import { url } from '../../lib/url';
+import { getPosts } from '../../lib/collections';
+import { longDate } from '../../lib/format';
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Notes and commentary on tech news.">
+  <h1>Writing</h1>
+  <p class="lede">
+    Notes on tech news and what I think it means. Also available as an <a href={url('/rss.xml')}>RSS feed</a>.
+  </p>
+
+  {
+    posts.length === 0 ? (
+      <p>No posts yet.</p>
+    ) : (
+      <ul class="rows">
+        {posts.map((p) => (
+          <Row href={url(`/writing/${p.id}/`)} title={p.data.title} meta={longDate(p.data.date)}>
+            <p class="detail">{p.data.summary}</p>
+            {p.data.tags?.length ? <p class="detail meta">{p.data.tags.join(' · ')}</p> : null}
+          </Row>
+        ))}
+      </ul>
+    )
+  }
+</Base>

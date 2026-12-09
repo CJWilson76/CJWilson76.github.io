@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+import { getPosts, getProjects } from '../lib/collections';
+import { featuredProjects } from '../lib/content';
+import { emphasise, shortDate } from '../lib/format';
+
+const featured = featuredProjects(await getProjects());
+const recent = (await getPosts()).slice(0, 3);
+---
+
+<Base title={site.name} description={site.bio}>
+  <h1 set:html={emphasise(site.headline)} />
+  <p class="lede">{site.bio}</p>
+  <ul class="links">
+    <li><a href={site.github} rel="me">GitHub</a></li>
+    <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={url('/cv.pdf')}>CV (PDF)</a></li>
+  </ul>
+
+  {
+    featured.length > 0 && (
+      <section aria-labelledby="work-heading">
+        <h2 id="work-heading" class="label">Selected work</h2>
+        <ul class="rows">
+          {featured.map((p) => (
+            <Row
+              href={url(`/work/${p.id}/`)}
+              title={p.data.title}
+              meta={[...p.data.tech.slice(0, 2), p.data.year].join(' · ')}
+            />
+          ))}
+        </ul>
+        <a class="more" href={url('/work/')}>All work →</a>
+      </section>
+    )
+  }
+
+  {
+    recent.length > 0 && (
+      <section aria-labelledby="writing-heading">
+        <h2 id="writing-heading" class="label">Recent writing</h2>
+        <ul class="rows">
+          {recent.map((p) => (
+            <Row href={url(`/writing/${p.id}/`)} title={p.data.title} meta={shortDate(p.data.date)} />
+          ))}
+        </ul>
+        <a class="more" href={url('/writing/')}>All writing →</a>
+      </section>
+    )
+  }
+</Base>
