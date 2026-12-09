@@ -1,26 +1,21 @@
 ---
-title: chatline
-summary: A real-time chat server in Go, load-tested to 10,000 concurrent connections.
-tech: [Go, WebSockets, Redis]
-year: 2024
+title: Unix Shell
+summary: A fully functioning Unix shell running in the terminal, built with C
+tech: [C, Ubuntu Linux, GitLab]
+year: 2026
 ---
 
-> **Sample project.** Replace this file with one of your own projects. This one
-> deliberately has no repo or demo link, so you can see how that looks.
+## Summary
 
-## The problem
-
-A group project needed chat, and the off-the-shelf options were either paid or
-heavy. I offered to write the server.
+Developed as part of a group project for our 2nd year systems class. We were tasked with building a shell in Unix capable of tokenising input strings, returning previous commands, and behaving similarly to a ready made shell. 
 
 ## How it works
 
-Each client holds a WebSocket. One goroutine per connection reads messages and
-publishes them through Redis pub/sub, so several server instances can share
-rooms.
+User opens terminal and runs instructional commands to compile and run the shell, user can view files, change directories and look at command history
 
 ## What was hard
 
-Slow clients. One phone on bad Wi-Fi could fill its send buffer and block the
-whole room. The fix was a bounded per-client queue that drops the connection
-when it overflows, rather than letting one client stall everyone.
+Development process: It was one of our first large scale group projects, and we were only slightly familiar with GitLab and Bash. We learned the hard way the most important part of version control: Communication. Unfortunately it took the total overwriting of a git repository and erasure of hours of coding work for us to recognise its importance.
+
+## Repository
+https://github.com/CJWilson76/Unix-Shell.git
