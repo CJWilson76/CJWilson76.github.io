@@ -1,16 +1,16 @@
 // Site-wide settings. Replace every placeholder below with your own details.
 export const site = {
   /** Your name, shown in the header and page titles. */
-  name: 'Your Name',
+  name: 'Callum Wilson',
   /**
    * The headline on the home page. Wrap one phrase in *asterisks* to give it
    * the accent colour.
    */
-  headline: "I build software that's fast and reliable, and write about *where tech is going*.",
+  headline: "*Born to run;*",
   /** A short bio of a sentence or two. */
-  bio: 'Computer science student interested in systems programming, databases and developer tools. Currently looking for software engineering internships.',
-  github: 'https://github.com/username',
-  linkedin: 'https://www.linkedin.com/in/username',
+  bio: 'Computer science student interested software development, databases, and the humaninty behind it all.',
+  github: 'https://github.com/CJWilson76',
+  linkedin: 'http://www.linkedin.com/in/callum-wilson-aba85541a',
   /** Your site's public address. Also set by the SITE env var during deploy. */
-  siteUrl: 'https://username.github.io',
+  siteUrl: 'https://CJWilson.github.io',
 } as const;
