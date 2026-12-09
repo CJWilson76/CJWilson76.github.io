@@ -1,7 +1,7 @@
 ---
 Title: Cryptogram Game
 Description: 
-Tech: [Rust, Rayon, WGSL]
+Tech: [Java, GitLab]
 Year: 2026
 Repository: https://github.com/CJWilson76/Cryptogram-Game.git
 ---
