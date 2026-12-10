@@ -19,6 +19,3 @@ User logs in or creates account, then selects either a cryptogram in progress or
 ## What was hard
 
 Collaboration: Some group members contributed much more than others, so coordination became an issue with members that were less inclined to add to the project. 
-
-Move the inner loop to a GPU compute shader and add importance sampling for
-area lights.
