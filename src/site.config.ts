@@ -8,7 +8,7 @@ export const site = {
    */
   headline: "*Born to run;*",
   /** A short bio of a sentence or two. */
-  bio: 'Computer science student interested software development, databases, and the humanity behind it all.',
+  bio: 'Computer science student interested in software development, databases, and the humanity behind it all.',
   github: 'https://github.com/CJWilson76',
   linkedin: 'http://www.linkedin.com/in/callum-wilson-aba85541a',
   /** Your site's public address. Also set by the SITE env var during deploy. */
