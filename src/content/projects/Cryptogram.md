@@ -1,9 +1,11 @@
 ---
-Title: Cryptogram Game
-Description: 
-Tech: [Java, GitLab]
-Year: 2026
-Repository: https://github.com/CJWilson76/Cryptogram-Game.git
+title: Cryptogram Game
+summary: A terminal cryptogram puzzle game in Java, with user accounts, saved progress and hints.
+tech: [Java, GitLab]
+year: 2026
+repo: https://github.com/CJWilson76/Cryptogram-Game
+featured: true
+order: 2
 ---
 
 ## Summary

@@ -1,9 +1,11 @@
 ---
-Title: Unix Shell
-Description: A fully functioning Unix shell running in the terminal, built with C
-Tech: [C, Ubuntu Linux, GitLab]
-Year: 2026
-Repository: https://github.com/CJWilson76/Unix-Shell.git
+title: Unix Shell
+summary: A fully functioning Unix shell running in the terminal, built with C.
+tech: [C, Ubuntu Linux, GitLab]
+year: 2026
+repo: https://github.com/CJWilson76/Unix-Shell
+featured: true
+order: 1
 ---
 
 ## Summary
