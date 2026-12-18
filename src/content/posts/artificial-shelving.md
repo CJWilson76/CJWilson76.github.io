@@ -1,5 +1,5 @@
 ---
-title: Artificial: The Sam Altman biopic and the future of OpenAI
+title: "Artificial: The Sam Altman biopic and the future of OpenAI"
 date: 2026-12-10
 summary: The new movie tells the story of Sam Altman and his rather confusing time being fired and rehired at OpenAI - but does it reflect reality, and will it have an impact on how we use GenAI?
 tags: [AI, Sam Altman, Cinema]
