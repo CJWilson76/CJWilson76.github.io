@@ -5,7 +5,7 @@
   --fg: #1c1b19;
   --muted: #6b665c;
   --rule: #e4dfd5;
-  --accent: #b5442a;
+  --accent: #b52a2a;
   --code-bg: #f1ede5;
 
   --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -22,7 +22,7 @@
     --fg: #ece8df;
     --muted: #a29c90;
     --rule: #2e2b27;
-    --accent: #e0775c;
+    --accent: #b52a2a;
     --code-bg: #1e1c19;
   }
 }
